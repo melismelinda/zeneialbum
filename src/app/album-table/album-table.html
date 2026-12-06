@@ -1,1 +1,31 @@
-<p>album-table works!</p>
+<h2>Zenei albumok toplistája</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Előadó</th>
+      <th>Album címe</th>
+      <th>Kiadás éve</th>
+      <th>Műfaj</th>
+      <th>Hossz (perc)</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (album of albumok; track album.cim) {
+      <tr>
+        <td>{{ album.eloado }}</td>
+        <td>
+          {{ album.cim }}
+          @if (isDuplaAlbum(album)) {
+            <strong>Dupla album</strong>
+          }
+        </td>
+        <td>{{ album.ev }}</td>
+        <td>{{ album.mufaj }}</td>
+        <td>{{ album.hossz }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<p>Összesen: {{ osszesPerc }} perc zene</p>
