@@ -9,7 +9,11 @@
 */
 
 
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Album } from '../album';
+import { AlbumService } from '../album-service';
+
+const DUPLA_ALBUM_HATAR_PERC = 50;
 
 @Component({
   imports: [],
@@ -17,4 +21,19 @@ import { Component } from '@angular/core';
   styleUrl: './album-table.css',
   templateUrl: './album-table.html',
 })
-export class AlbumTable {}
+export class AlbumTable {
+
+  private readonly albumService = inject(AlbumService);
+
+  protected readonly albumok: Album[] = this.albumService.getAlbumok();
+  protected readonly osszesPerc: number = this.szamoldOsszesPerc();
+
+  protected isDuplaAlbum(album: Album): boolean {
+    return album.hossz > DUPLA_ALBUM_HATAR_PERC;
+  }
+
+  private szamoldOsszesPerc(): number {
+    return this.albumok.reduce((osszeg, album) => osszeg + album.hossz, 0);
+  }
+  
+}
